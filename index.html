@@ -8,7 +8,7 @@
 <meta content="Yousuf Al Barmawy — Data &amp; AI executive, enterprise architect, Microsoft Certified Trainer since 2010, founder of YOB Technologies. Bilingual English / Arabic." name="description"/>
 <meta content="#0a0a0a" name="theme-color"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Reem+Kufi:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
@@ -19,7 +19,7 @@ body{margin:0}
  --en:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
  --ar:'IBM Plex Sans Arabic','Geeza Pro','Dubai','Segoe UI',Tahoma,sans-serif;
- --kufi:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;
+ --kufi:'IBM Plex Sans Arabic','Geeza Pro','Dubai','Segoe UI',Tahoma,sans-serif;
  --r:20px;--w:1240px
 }
 [data-theme=dark]{--paper:#0b0b0b;--paper0:rgba(11,11,11,0);--card:#121212;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.2);--txt:#f1f1f1;--mut:#9a9a9a;--glass:rgba(20,20,20,.55);--glassb:rgba(255,255,255,.12)}
@@ -426,6 +426,109 @@ h1,h2,h3,h4,h5,h6,.sh h3,.brand,.nav a{font-family:var(--en);letter-spacing:-.02
 #journey .sh p{margin-top:14px!important;font-size:clamp(15px,1.3vw,18px)!important;max-width:76ch!important}
 #journey .wrap{padding-inline:clamp(16px,2vw,30px)}
 @media(max-width:600px){#journey .wrap{padding-inline:16px}#journey .sh h3{font-size:clamp(27px,8vw,38px)!important}}
+
+/* Mobile navigation accessibility refresh */
+[lang=ar],[dir=rtl],[data-l=ar],.arr{font-family:var(--ar)!important}
+@media(max-width:1180px){
+ .nav{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--line2);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+ .nav .links{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--line2);box-shadow:0 15px 35px rgba(0,0,0,.22);z-index:5}
+ .nav .links a{color:var(--txt)}
+ .nav .links a.route-active{color:var(--paper)}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:132px}
+ .nav{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'brand controls' 'links links';gap:5px 8px;padding:8px 10px!important;top:max(6px,env(safe-area-inset-top));left:8px;right:8px;border-radius:22px}
+ .nav .brand{grid-area:brand;min-width:0}
+ .nav .ctrl{grid-area:controls;justify-content:flex-end;gap:5px;min-width:0}
+ .nav .burger{display:none!important}
+ .nav .links,.nav .links.open{grid-area:links;position:static!important;display:flex!important;flex-direction:row!important;align-items:center;gap:5px;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;min-width:0;width:100%;padding:5px 2px 3px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+ .nav .links li{flex:0 0 auto;scroll-snap-align:start}
+ .nav .links a{white-space:nowrap;font-size:13px;padding:8px 12px;min-height:40px;display:flex;align-items:center}
+ .nav .mark{width:38px;height:38px}
+ .nav .ib{width:40px;height:40px}
+ .nav .seg button{min-height:34px;padding:5px 10px}
+ .spa-page[data-route=home] header.grid{scroll-margin-top:135px}
+}
+@media(max-width:360px){.nav .seg button{padding:5px 7px}.nav .ctrl{gap:3px}.nav .ib{width:36px;height:36px}}
+
+/* Mobile navigation v2: fitted, no horizontal scroller */
+@media(max-width:760px){
+ .nav{grid-template-columns:42px minmax(0,1fr)!important;z-index:100!important}
+ .nav .ctrl{max-width:100%;overflow:visible}
+ .nav .links,.nav .links.open{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(44px,auto);gap:3px!important;overflow:visible!important;scroll-snap-type:none!important;touch-action:manipulation;max-width:100%;}
+ .nav .links li{min-width:0;width:100%;display:flex}
+ .nav .links a{position:relative;z-index:2;display:flex!important;justify-content:center;text-align:center;width:100%;min-width:0;white-space:normal!important;overflow-wrap:normal;word-break:normal;font-size:clamp(10px,2.65vw,13px)!important;line-height:1.18!important;padding:6px 3px!important;min-height:44px!important;border-radius:12px!important;touch-action:manipulation;pointer-events:auto!important}
+ .nav .links a span{pointer-events:none}
+ .nav .links a[href="#career"]{letter-spacing:-.025em}
+ .nav .links a[href="#credentials"]{letter-spacing:-.04em}
+ .nav .links a[href="#connect"]{border-radius:12px!important}
+ .nav .links a:focus-visible{outline:2px solid var(--sig);outline-offset:-2px}
+ html{scroll-padding-top:185px!important}
+ .spa-page{scroll-margin-top:185px}
+}
+@media(max-width:360px){.nav .links a{font-size:10px!important}}
+
+/* Mobile bottom navigation, replacing previous compact grid */
+.mobile-bottom,.mobile-more-panel{display:none}
+@media(max-width:760px){
+ .nav{display:flex!important;justify-content:space-between;align-items:center;grid-template-areas:none!important;min-height:56px;padding:7px 12px!important;z-index:70!important}
+ .nav .links,.nav .links.open,.nav .burger{display:none!important}
+ .nav .brand{flex:0 0 auto}
+ .nav .ctrl{margin-inline-start:auto;display:flex;align-items:center}
+ .nav .seg button{font-size:11px;min-height:36px}
+ html{scroll-padding-top:84px!important}
+ .spa-page{scroll-margin-top:84px}
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .mobile-bottom{position:fixed;z-index:90;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right));background:var(--card);border-top:1px solid var(--line2);box-shadow:0 -8px 25px rgba(0,0,0,.14);direction:inherit}
+ .mobile-bottom a,.mobile-bottom button{font-family:inherit;color:var(--mut);background:transparent;border:0;border-radius:12px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;min-width:0;font-size:clamp(10px,2.7vw,12px);font-weight:600;cursor:pointer;touch-action:manipulation;padding:4px 1px}
+ .mobile-bottom .mn-icon{font-family:var(--en);font-size:23px;line-height:1.1;display:block}
+ .mobile-bottom .active,.mobile-bottom [aria-current=page],.mobile-bottom button[aria-expanded=true]{background:var(--txt);color:var(--paper)}
+ .mobile-bottom a:focus-visible,.mobile-bottom button:focus-visible,.mobile-more-panel a:focus-visible,.mobile-more-panel button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+ .mobile-more-panel:not([hidden]){display:flex;position:fixed;z-index:89;bottom:calc(74px + env(safe-area-inset-bottom));left:10px;right:10px;flex-direction:column;gap:5px;padding:16px;background:var(--card);color:var(--txt);border:1px solid var(--line2);border-radius:18px;box-shadow:0 -15px 35px rgba(0,0,0,.25)}
+ .mobile-more-panel .more-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+ .mobile-more-panel .more-head button{border:1px solid var(--line2);background:transparent;color:var(--txt);border-radius:50%;width:44px;height:44px;font-size:26px;cursor:pointer}
+ .mobile-more-panel>a{color:var(--txt);text-decoration:none;min-height:48px;display:flex;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:12px}
+ .mobile-more-panel>a:active{background:var(--line)}
+}
+
+/* Final visitor-first refinements: preserve full source content */
+.sections-toggle{display:none!important}
+.visitor-intro{border:1px solid var(--line2);background:var(--card);border-radius:18px;padding:clamp(16px,3vw,25px);margin:18px 0 26px;max-width:900px}
+.visitor-eyebrow{font:600 11px var(--mono);letter-spacing:.12em;color:var(--mut)}
+.visitor-intro p{font-size:clamp(16px,2vw,21px);line-height:1.55;max-width:65ch;margin:9px 0 15px}
+.visitor-actions,.disclosure-tools{display:flex;flex-wrap:wrap;gap:9px}
+.visitor-actions a,.disclosure-tools button{border:1px solid var(--line2);border-radius:99px;padding:10px 15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--txt);background:transparent;font:600 13px var(--en);cursor:pointer}
+.visitor-actions a:hover,.disclosure-tools button:hover{background:var(--txt);color:var(--paper)}
+.disclosure-tools{margin-top:14px}
+[dir=rtl] .visitor-actions a,[dir=rtl] .disclosure-tools button{font-family:var(--ar)}
+@media(max-width:760px){
+ .sections-toggle{display:inline-flex!important;width:40px;height:40px;flex:0 0 40px}
+ .nav .ctrl{gap:4px}
+ .nav .seg button{padding:5px 8px}
+ .mobile-more-panel:not([hidden]){z-index:95}
+ .visitor-intro{margin:12px 0 22px}
+ .visitor-actions a,.disclosure-tools button{font-size:12px}
+ .hero{padding-top:95px}
+ .hero .hgrid{row-gap:12px}
+ .hero .hero-copy p{max-width:58ch}
+}
+@media(max-width:350px){.nav .seg button{padding:4px 5px}.nav .ctrl{gap:2px}.nav .ib{width:35px;height:35px}.sections-toggle{width:35px!important;flex-basis:35px!important}}
+
+/* Theme parity: Beyond Borders and other fixed-dark surfaces */
+[data-theme=light] #journey{background:var(--paper)!important;color:var(--txt)!important}
+[data-theme=light] #journey .sh h3,[data-theme=light] #journey .sh p{color:var(--txt)!important}
+[data-theme=light] #journey .journey-art{background:#fff;border-color:var(--line2)}
+[data-theme=light] #journey .journey-art figcaption{color:#48545a}
+[data-theme=light] #journey .journey-anchors article,[data-theme=light] #journey .journey-country{background:#fff;border-color:var(--line2);color:var(--txt)}
+[data-theme=light] #journey .journey-anchors h4,[data-theme=light] #journey .journey-country b{color:#172126}
+[data-theme=light] #journey .journey-anchors p,[data-theme=light] #journey .journey-country>span{color:#465158!important}
+[data-theme=light] #journey .journey-label{color:#187443}
+[data-theme=light] #journey .journey-places{background:#fff;border-color:var(--line2);color:var(--txt)}
+[data-theme=light] #journey .journey-places summary{color:var(--txt)}
+[data-theme=light] #journey .maplegend,[data-theme=light] #journey .maplegend *,[data-theme=light] #journey .maplegend .m,[data-theme=light] #journey .journey-places .maplegend .row{color:#354149!important}
+[data-theme=light] .spa-page[data-route=contact]{background:var(--paper);color:var(--txt)}
+[data-theme=light] .spa-page[data-route=contact] .dark{background:var(--paper);--mut:#666}
+[data-theme=light] .spa-page[data-route=contact] .grid{background-image:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px)!important}
 </style>
 </head>
 <body><a class="skip-link" href="#career"><span data-l="en" lang="en">Skip to career content</span><span data-l="ar" lang="ar">انتقل إلى المحتوى المهني</span></a>
@@ -441,7 +544,17 @@ h1,h2,h3,h4,h5,h6,.sh h3,.brand,.nav a{font-family:var(--en);letter-spacing:-.02
 <button aria-label="Toggle dark mode" class="ib theme" id="theme" type="button">◐</button>
 <button aria-controls="links" aria-expanded="false" aria-label="Menu" class="ib burger" id="burger" type="button">≡</button>
 </div>
-</nav><div class="spa-page" data-route="home"><header class="grid" id="home">
+</nav><nav class="mobile-bottom" aria-label="Mobile sections">
+<a href="#home" data-mobile-route="home"><span class="mn-icon" aria-hidden="true">⌂</span><span data-l="en">Home</span><span data-l="ar">الرئيسية</span></a>
+<a href="#career" data-mobile-route="career"><span class="mn-icon" aria-hidden="true">▤</span><span data-l="en">Career</span><span data-l="ar">المسيرة</span></a>
+<a href="#credentials" data-mobile-route="credentials"><span class="mn-icon" aria-hidden="true">◇</span><span data-l="en">Certs</span><span data-l="ar">الشهادات</span></a>
+<a href="#writing" data-mobile-route="writing"><span class="mn-icon" aria-hidden="true">✎</span><span data-l="en">Writing</span><span data-l="ar">الكتابات</span></a>
+<a href="#connect" data-mobile-route="connect"><span class="mn-icon" aria-hidden="true">✉</span><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
+</nav>
+<div class="mobile-more-panel" id="mobile-more-panel" hidden><div class="more-head"><strong><span data-l="en">Explore more</span><span data-l="ar">استكشف المزيد</span></strong><button type="button" id="mobile-more-close" aria-label="Close navigation">×</button></div>
+<a href="#timeline"><span data-l="en">Timeline</span><span data-l="ar">الخط الزمني</span></a>
+<a href="#bio"><span data-l="en">About</span><span data-l="ar">نبذة عني</span></a>
+</div><div class="spa-page" data-route="home"><header class="grid" id="home">
 <div class="hero">
 <div class="wrap hgrid"><div class="htext">
 <h1 class="name" data-l="en" dir="ltr">YOUSUF<span class="o">AL BARMAWY</span></h1>
@@ -913,6 +1026,34 @@ h1,h2,h3,h4,h5,h6,.sh h3,.brand,.nav a{font-family:var(--en);letter-spacing:-.02
  addEventListener('popstate',route);
  /* Copyright year fixed to publication year 2027. */
  route();
+})();
+</script><script>
+(function(){
+const top=document.querySelector('.nav .ctrl');const trigger=document.createElement('button');trigger.type='button';trigger.id='sections-toggle';trigger.className='ib sections-toggle';trigger.setAttribute('aria-controls','mobile-more-panel');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','More sections');trigger.textContent='☰';top.append(trigger);
+const panel=document.getElementById('mobile-more-panel'),close=document.getElementById('mobile-more-close');
+function toggle(v){panel.hidden=!v;trigger.setAttribute('aria-expanded',String(v));}
+trigger.addEventListener('click',()=>toggle(panel.hidden));close.addEventListener('click',()=>toggle(false));
+panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){toggle(false);trigger.focus()}});
+document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!trigger.contains(e.target))toggle(false)});
+function active(){let id=location.hash.slice(1)||'home';document.querySelectorAll('.mobile-bottom a').forEach(a=>{const on=a.dataset.mobileRoute===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',active);active();
+const pairs={
+career:['Find the contribution that matters to you. Explore highlights first, then the complete professional record.','اعثر على المساهمة التي تهمك. ابدأ بالملخص ثم استكشف السجل المهني الكامل.'],
+credentials:['Explore professional qualifications and training, with the full credential record below.','استكشف المؤهلات المهنية والتدريب، مع إتاحة السجل الكامل للشهادات أدناه.'],
+timeline:['Follow the major stages of my career, then explore the complete chronology.','تعرّف على المحطات الرئيسية في مسيرتي، ثم استكشف التسلسل الزمني الكامل.'],
+writing:['Ideas and practical perspectives on data, AI and organizational change.','أفكار ورؤى عملية حول البيانات والذكاء الاصطناعي والتغيير المؤسسي.'],
+bio:['The experiences and perspectives behind my professional work.','الخبرات والرؤى التي شكّلت مسيرتي المهنية.']};
+const links={career:[['credentials','Credentials','الشهادات'],['timeline','Timeline','الخط الزمني'],['connect','Contact','تواصل']],credentials:[['career','Related experience','الخبرة المرتبطة'],['connect','Contact','تواصل']],timeline:[['career','Career record','السجل المهني'],['bio','About','نبذة عني']],writing:[['career','Career','المسيرة'],['connect','Discuss','تواصل']],bio:[['career','Career','المسيرة'],['connect','Contact','تواصل']]};
+for(const [id,copy] of Object.entries(pairs)){
+ const page=document.querySelector('.spa-page[data-route="'+id+'"]'),wrap=page?.querySelector('section > .wrap');if(!wrap)continue;
+ const box=document.createElement('div');box.className='visitor-intro';box.innerHTML='<div class="visitor-eyebrow"><span data-l="en">AT A GLANCE</span><span data-l="ar">لمحة سريعة</span></div><p><span data-l="en">'+copy[0]+'</span><span data-l="ar">'+copy[1]+'</span></p>';
+ const actions=document.createElement('div');actions.className='visitor-actions';
+ for(const [dest,en,ar] of links[id]){const a=document.createElement('a');a.href='#'+dest;a.innerHTML='<span data-l="en">'+en+'</span><span data-l="ar">'+ar+'</span>';actions.append(a)}box.append(actions);
+ wrap.insertBefore(box,wrap.children[1]||null);
+}
+// Career disclosure controls operate on original details without removing or rewriting their content.
+const career=document.querySelector('.spa-page[data-route="career"]');if(career){const details=Array.from(career.querySelectorAll('details'));if(details.length){const tools=document.createElement('div');tools.className='disclosure-tools';tools.innerHTML='<button type="button" data-open-all><span data-l="en">Expand all details</span><span data-l="ar">توسيع كل التفاصيل</span></button><button type="button" data-close-all><span data-l="en">Collapse all details</span><span data-l="ar">طي كل التفاصيل</span></button>';career.querySelector('.visitor-intro')?.append(tools);tools.querySelector('[data-open-all]').addEventListener('click',()=>details.forEach(d=>d.open=true));tools.querySelector('[data-close-all]').addEventListener('click',()=>details.forEach(d=>d.open=false));}}
 })();
 </script></body>
 </html>
